@@ -1,0 +1,27 @@
+{
+  "port": 8787,
+  "defaultTier": "enterprise",
+  "budgets": { "defaultPerTaskTokens": 500000 },
+  "eventsDir": "var/events",
+  "tiers": {
+    "local": {
+      "surface": "openai",
+      "baseUrl": "http://localhost:11434",
+      "model": "an-open-weight-model",
+      "provider": "self-hosted"
+    },
+    "enterprise": {
+      "surface": "openai",
+      "baseUrl": "https://your-enterprise-endpoint.example.com",
+      "model": "your-hosted-model",
+      "apiKeyEnv": "ENTERPRISE_API_KEY"
+    },
+    "frontier": {
+      "surface": "anthropic",
+      "baseUrl": "https://api.anthropic.com",
+      "model": "claude-sonnet-5",
+      "apiKeyEnv": "ANTHROPIC_API_KEY",
+      "escalation": { "allowed": true, "toTier": "frontier", "trigger": "risk or uncertainty above threshold" }
+    }
+  }
+}

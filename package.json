@@ -1,0 +1,17 @@
+{
+  "name": "autonomous-trust-gateway",
+  "version": "1.2.0-alpha.1",
+  "description": "Autonomous Trust — Engineering AI Gateway: an OpenAI-/Anthropic-surface proxy in the model path that routes by capability tier, enforces per-task token budgets, and emits contract-conformant tier bindings plus OTel GenAI usage telemetry.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "ajv": "^8.17.0",
+    "ajv-formats": "^3.0.0",
+    "autonomous-trust-contracts": "github:commerce-trust-labs/autonomous-trust-contracts"
+  }
+}
