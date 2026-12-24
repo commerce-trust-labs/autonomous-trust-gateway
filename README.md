@@ -42,7 +42,8 @@ Every response carries `x-at-tier`, `x-at-binding-ref`, `x-at-tokens-used`, and 
 ## Honest limitations (v1.2)
 
 - **Surface-native routing only**: an OpenAI-surface request cannot be served by an Anthropic-surface tier (you get an explicit 502). Cross-surface translation is v1.3.
-- **Streaming usage is best-effort**: SSE responses are passed through and token counts recovered by scanning the stream; non-streaming responses have exact usage.
+- **Streaming usage is best-effort**: the gateway currently buffers the whole SSE response before returning it, so clients do not see tokens arrive live. Token counts are recovered by scanning the event text.
+- **Cached tokens are not counted on the Anthropic surface**: `cache_creation_input_tokens` and `cache_read_input_tokens` are ignored, so usage and budgets under-report when prompt caching is on.
 - **In-memory budget ledger**: per-process, resets on restart. A durable ledger arrives with the confidence kernel.
 - **No auth on the gateway itself**: deploy inside your trust boundary; the gateway concentrates prompts and code, and must be treated as sensitive infrastructure (see §8 of the reference architecture).
 - **Fail-closed**: if the gateway is down, clients pointed at it stop. Decide your fallback posture deliberately before putting it in a critical path.
